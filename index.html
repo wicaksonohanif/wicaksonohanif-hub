@@ -22,7 +22,7 @@
                 <img src="assets/icons/logo_dark.png" alt="Logo" width="50" height="50" class="me-2 brand-logo">
                 <span class="brand-name">Wicaksono Hanif S.</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
@@ -39,7 +39,7 @@
     </nav>
 
     <!-- Home / Jumbotron -->
-    <section id="home" class="d-flex align-items-center justify-content-center vh-100 home-section">
+    <section id="home" class="d-flex align-items-center justify-content-center min-vh-100 home-section">
         <div class="container">
             <div class="row align-items-center justify-content-center">
                 <!-- Left Div -->
@@ -65,7 +65,7 @@
                 <h1 class="about-title">About Me</h1>
             </div>
             <!-- Content -->
-            <div class="row justify-content-center align-items-center mb-5"> 
+            <div class="row justify-content-center align-items-center mb-5 g-4">
                 <!-- Left Div -->
                 <div class="col-lg-3 col-md-6 col-12 d-flex justify-content-center mb-4 mb-lg-0">
                     <div class="about-box">
@@ -73,28 +73,30 @@
                     </div>
                 </div>
                 <!-- Mid Div -->
-                <div class="col-lg-4 col-md-6 col-12 text-center mb-4 mb-lg-0 d-flex align-items-center justify-content-center p-4">
-                    <p class="about-text">
-                        Final-year Informatics student specializing in Data Science, Machine Learning, and Automation. Proficient in building end-to-end pipelines for multimodal data, including large-scale text analysis, audio processing, and computer vision. Proven leader and educator as a Technical Lead and Laboratory Assistant. Seeking to pursue a role as a Data Analyst, Data Scientist, or AI/ML Engineer.
-                    </p>
+                <div class="col-lg-4 col-md-6 col-12 text-center mb-4 mb-lg-0 d-flex align-items-center justify-content-center">
+                    <div class="about-text-card p-4">
+                        <p class="about-text">
+                            Final-year Informatics student specializing in Data Science, Machine Learning, and Automation. Proficient in building end-to-end pipelines for multimodal data, including large-scale text analysis, audio processing, and computer vision. Proven leader and educator as a Technical Lead and Laboratory Assistant. Seeking to pursue a role as a Data Analyst, Data Scientist, or AI/ML Engineer.
+                        </p>
+                    </div>
                 </div>
                 <!-- Right Div -->
                 <div class="col-lg-3 col-md-6 col-12 d-flex justify-content-center">
-                    <div class="about-box p-3 d-flex flex-column justify-content-center">
+                    <div class="about-box p-4 d-flex flex-column justify-content-center align-items-stretch">
                         <h1 class="skills-title">Skills</h1>
-                        <div class="skill-item d-flex align-items-center mt-3">
+                        <div class="skill-item d-flex align-items-center mt-2">
                             <img src="assets/icons/diagram_3.svg" class="skill-icon me-2" alt="Data Science">
                             <span>Data Science</span>
                         </div>
-                        <div class="skill-item d-flex align-items-center mt-3">
+                        <div class="skill-item d-flex align-items-center mt-2">
                             <img src="assets/icons/graph_up.svg" class="skill-icon me-2" alt="Data Analytics">
                             <span>Data Analytics</span>
                         </div>
-                        <div class="skill-item d-flex align-items-center mt-3">
+                        <div class="skill-item d-flex align-items-center mt-2">
                             <img src="assets/icons/vector_pen.svg" class="skill-icon me-2" alt="Graphic Design">
                             <span>Graphic Design</span>
                         </div>
-                        <div class="skill-item d-flex align-items-center mt-3">
+                        <div class="skill-item d-flex align-items-center mt-2">
                             <img src="assets/icons/camera_reels.svg" class="skill-icon me-2" alt="Video Production">
                             <span>Video Production</span>
                         </div>
@@ -120,7 +122,7 @@
                         <div class="card-body text-center">
                             <h5 class="card-title mb-3">🎙️ Deepfake Voice Call Detection and Robustness Analysis Using RawNet3</h5>
                             <button class="btn github-btn" onclick="window.open('https://github.com/wicaksonohanif/rawnet3_VoIP_deepfake_detection', '_blank')">
-                                <img src="assets/icons/github.svg" class="github-icon me-2"> View on GitHub
+                                <img src="assets/icons/github.svg" class="github-icon me-2" alt="GitHub"> View on GitHub
                             </button>
                         </div>
                     </div>
@@ -132,7 +134,7 @@
                         <div class="card-body text-center">
                             <h5 class="card-title mb-3">🖼️ Image Segmentation Application Using Segment Anything Model (SAM)</h5>
                             <button class="btn github-btn" onclick="window.open('https://github.com/wicaksonohanif/image_segmentation_project', '_blank')">
-                                <img src="assets/icons/github.svg" class="github-icon me-2"> View on GitHub
+                                <img src="assets/icons/github.svg" class="github-icon me-2" alt="GitHub"> View on GitHub
                             </button>
                         </div>
                     </div>
@@ -144,7 +146,7 @@
                         <div class="card-body text-center">
                             <h5 class="card-title mb-3">🚘 Tire Condition Classification Using MobileNetV2 + CBAM Algorithm</h5>
                             <button class="btn github-btn" onclick="window.open('https://github.com/wicaksonohanif/tireNET_tire_condition_classification', '_blank')">
-                                <img src="assets/icons/github.svg" class="github-icon me-2"> View on GitHub
+                                <img src="assets/icons/github.svg" class="github-icon me-2" alt="GitHub"> View on GitHub
                             </button>
                         </div>
                     </div>
@@ -165,10 +167,10 @@
                 <h1 class="section-title">Blog & Posts</h1>
             </div>
             <!-- Content -->
-            <div class="row g-4 px-3 mb-4 justify-content-center align-items-center">
+            <div class="row g-4 px-3 mb-4 justify-content-center align-items-stretch">
                 <!-- CMH -->
-                <div class="col-lg-5 col-12 justify-content-center">
-                    <div class="card blog-card h-100">
+                <div class="col-lg-5 col-md-6 col-12 d-flex justify-content-center">
+                    <div class="card blog-card h-100 w-100">
                         <img src="assets/blogpost_thumbnail/cmh_thumbnail.png" class="card-img-top" alt="CMH Thumbnail">
                         <div class="card-body text-center">
                             <h5 class="card-title mb-3">Catatan Mingguan Hanif is my personal Sunday journal at Medium Platform, where I share reflections on life, hobbies and more.</h5>
@@ -177,8 +179,8 @@
                     </div>
                 </div>
                 <!-- NiifNetwork -->
-                <div class="col-lg-5 col-12 justify-content-center">
-                    <div class="card blog-card h-100">
+                <div class="col-lg-5 col-md-6 col-12 d-flex justify-content-center">
+                    <div class="card blog-card h-100 w-100">
                         <img src="assets/blogpost_thumbnail/niifnetwork_thumbnail.png" class="card-img-top" alt="NiifNetwork Thumbnail">
                         <div class="card-body text-center">
                             <h5 class="card-title mb-3">NiifNetwork is one of my Instagram page where I share documentation of my projects, activities, and daily moments.</h5>
@@ -230,11 +232,11 @@
             </div>
             <!-- Socmed -->
             <div class="social-icons mb-4">
-                <a href="https://www.linkedin.com/in/wicaksonohanif"><img src="assets/icons/linkedin.svg" class="me-3" width="25"></a>
-                <a href="https://github.com/wicaksonohanif"><img src="assets/icons/github.svg" class="me-3" width="25"></a>
-                <a href="https://www.instagram.com/wicaksonohanif_/"><img src="assets/icons/instagram.svg" class="me-3" width="25"></a>
-                <a href="https://www.youtube.com/@wicaksonohanif"><img src="assets/icons/youtube.svg" class="me-3" width="25"></a>
-                <a href="https://medium.com/@wicaksonohanif_"><img src="assets/icons/medium.svg" class="me-3" width="25"></a>
+                <a class="social-link" href="https://www.linkedin.com/in/wicaksonohanif" target="_blank" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" width="24" alt="LinkedIn"></a>
+                <a class="social-link" href="https://github.com/wicaksonohanif" target="_blank" aria-label="GitHub"><img src="assets/icons/github.svg" width="24" alt="GitHub"></a>
+                <a class="social-link" href="https://www.instagram.com/wicaksonohanif_/" target="_blank" aria-label="Instagram"><img src="assets/icons/instagram.svg" width="24" alt="Instagram"></a>
+                <a class="social-link" href="https://www.youtube.com/@wicaksonohanif" target="_blank" aria-label="YouTube"><img src="assets/icons/youtube.svg" width="24" alt="YouTube"></a>
+                <a class="social-link" href="https://medium.com/@wicaksonohanif_" target="_blank" aria-label="Medium"><img src="assets/icons/medium.svg" width="24" alt="Medium"></a>
             </div>
             <!-- Footer -->
             <footer class="mt-5">

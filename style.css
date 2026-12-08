@@ -1,262 +1,622 @@
-/* Body */
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #FFFAF7;
-    margin: 0;
-    padding: 0;
+/* ==========================================================================
+   Glassmorphism Stylesheet
+   Palette:
+   - Cream / Base: #FFFAF7
+   - Deep Blue:    #165E96
+   - Coral Red:    #F04546
+   - Warm Amber:   #FFB428
+   ========================================================================== */
+
+:root {
+    --cream: #FFFAF7;
+    --blue: #165E96;
+    --blue-dark: #0f4570;
+    --blue-light: #1f76b8;
+    --red: #F04546;
+    --red-dark: #d93637;
+    --red-light: #ff6b5b;
+    --amber: #FFB428;
+    --amber-light: #ffc95c;
+    --amber-dark: #f59e0b;
+    --text-dark: #141b24;
 }
 
-/* Section */
+/* Base & Body */
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Section Title */
 .section-title {
     font-family: 'Poppins', sans-serif;
     font-weight: 700;
     font-size: 40px;
-    color: #000;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
 }
 
-/* Navbar */
+/* ==========================================================================
+   Navbar (Frosted Glass)
+   ========================================================================== */
 .custom-navbar {
-    background-color: rgba(255, 250, 247, 0.85);
-    padding: 0 0 0 0;
+    background: rgba(255, 250, 247, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 4px 24px rgba(22, 94, 150, 0.08);
+    padding: 8px 0;
     z-index: 1030;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
+
 .brand-name {
     font-size: 20px;
     font-weight: 700;
+    color: var(--text-dark);
 }
-.nav-link {
-    font-size: 16px;
-    font-weight: 500;
-    margin-left: 20px;
-    color: #000 !important;
-}
-.nav-link:hover {
-    color: #F04546 !important;
-}
+
 .brand-logo {
     width: 50px;
     height: 50px;
 }
 
-/* Home / Jumbotron */
+.nav-link {
+    font-size: 16px;
+    font-weight: 500;
+    margin-left: 20px;
+    color: var(--text-dark) !important;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-link:hover {
+    color: var(--red) !important;
+}
+
+.navbar-toggler {
+    border: 1px solid rgba(22, 94, 150, 0.25);
+    border-radius: 12px;
+    padding: 6px 10px;
+    background: rgba(255, 250, 247, 0.6);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(240, 69, 70, 0.2);
+}
+
+/* ==========================================================================
+   Home / Jumbotron
+   ========================================================================== */
 .home-section {
     min-height: 100vh;
-    padding-top: 30px; 
+    padding-top: 90px;
+    padding-bottom: 40px;
     box-sizing: border-box;
+    position: relative;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(255, 180, 40, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(22, 94, 150, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 75% 82%, rgba(240, 69, 70, 0.20) 0%, transparent 45%),
+        linear-gradient(135deg, #FFFAF7 0%, #fff4ec 50%, #f5f9fc 100%);
 }
+
+.profile-img {
+    border-radius: 50%;
+    padding: 8px;
+    background: rgba(255, 250, 247, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 18px 40px rgba(22, 94, 150, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.35s ease;
+}
+
+.profile-img:hover {
+    transform: translateY(-4px) scale(1.015);
+}
+
+.home-text {
+    background: rgba(255, 250, 247, 0.52);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 36px;
+    padding: 40px 32px;
+    box-shadow:
+        0 16px 40px rgba(22, 94, 150, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
 .intro-text {
     font-size: 16px;
     font-weight: 700;
+    color: #000;
+    margin-bottom: 6px;
 }
+
 .main-heading {
     font-size: 50px;
     font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.15;
 }
+
 .sub-text {
     font-size: 16px;
     font-weight: 500;
-    margin-bottom: 20px;
-}
-.custom-btn {
-    width: 180px;
-    height: 50px;
-    background-color: #F04546;
-    border: none;
-    border-radius: 50px;
-    color: #FFFAF7;
-    font-size: 16px;
-    font-weight: 700;
-    transition: 0.3s ease;
-}
-.custom-btn:hover {
-    background-color: #165E96;
-    color: #FFFAF7;
+    color: #36414f;
+    margin-bottom: 24px;
 }
 
-/* About */
-.about-section {
-    background-color: #165E96;
-    padding: 30px 0;
+.custom-btn {
+    width: 185px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px;
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(240, 69, 70, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
 }
+
+.custom-btn:hover {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(22, 94, 150, 0.32);
+}
+
+/* ==========================================================================
+   About Section (Deep Blue Gradient + Frosted White Glass)
+   ========================================================================== */
+.about-section {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 180, 40, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(240, 69, 70, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 52%, var(--blue-light) 100%);
+    padding: 50px 0;
+    position: relative;
+}
+
 .about-title {
     font-family: 'Poppins', sans-serif;
     font-weight: 700;
     font-size: 40px;
-    color: #FFFAF7;
+    color: var(--cream);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
 }
+
 .about-box {
-    border: 3px solid #FFFAF7;
+    background: rgba(255, 250, 247, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 250, 247, 0.4);
+    box-shadow:
+        0 14px 36px rgba(7, 29, 48, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
     aspect-ratio: 1/1;
     overflow: hidden;
-    border-radius: 50px;
+    border-radius: 40px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.about-box:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 18px 42px rgba(7, 29, 48, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
 .about-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
+
+.about-text-card {
+    background: rgba(255, 250, 247, 0.10);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 250, 247, 0.26);
+    border-radius: 32px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
 .about-text {
     font-family: 'Poppins', sans-serif;
     font-weight: 400;
     font-size: 16px;
-    color: #FFFAF7;
+    line-height: 1.7;
+    color: var(--cream);
     text-align: center;
+    margin: 0;
 }
+
 .skills-title {
     font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-size: 30px;
-    color: #FFFAF7;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--cream);
     text-align: center;
+    margin-bottom: 6px;
 }
+
 .skill-item {
     font-family: 'Poppins', sans-serif;
     font-weight: 400;
     font-size: 16px;
-    color: #FFFAF7;
-}
-.skill-icon {
-    width: 25px;
-    height: 25px;
+    color: var(--cream);
+    padding: 6px 14px;
+    border-radius: 50px;
+    background: rgba(255, 250, 247, 0.08);
+    border: 1px solid rgba(255, 250, 247, 0.18);
+    transition: background 0.25s ease, transform 0.25s ease;
 }
 
-/* Projects */
+.skill-item:hover {
+    background: rgba(255, 250, 247, 0.2);
+    transform: translateX(4px);
+}
+
+.skill-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* ==========================================================================
+   Projects Section (Cream Gradient + Frosted Glass Cards)
+   ========================================================================== */
 .project-section {
-    background-color: #FFFAF7;
-    padding: 50px 0;
+    background:
+        radial-gradient(circle at 82% 18%, rgba(22, 94, 150, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 15% 78%, rgba(255, 180, 40, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(240, 69, 70, 0.07) 0%, transparent 55%),
+        linear-gradient(180deg, #FFFAF7 0%, #f6f8fb 100%);
+    padding: 60px 0;
 }
+
+/* Extra top padding when Projects is the first section (project-dev.html) */
+.project-page-section {
+    padding-top: 100px;
+    min-height: 75vh;
+}
+
 .project-card {
-    border: 3px solid #165E96;
-    border-radius: 50px;
+    background: rgba(255, 250, 247, 0.62);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(22, 94, 150, 0.28);
+    border-radius: 36px;
     overflow: hidden;
+    box-shadow:
+        0 14px 34px rgba(22, 94, 150, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(22, 94, 150, 0.55);
+    box-shadow:
+        0 20px 44px rgba(22, 94, 150, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.project-card .card-img-top {
+    border-bottom: 1px solid rgba(22, 94, 150, 0.12);
+}
+
+.project-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+}
+
 .project-card .card-title {
     font-size: 16px;
     font-weight: 500;
     font-family: 'Poppins', sans-serif;
-}
-.github-btn {
-    background-color: #165E96;
-    border-radius: 50px;
-    color: #FFFAF7;
-    font-weight: 700;
-    font-size: 16px;
-}
-.github-btn:hover {
-    background-color: #F04546;
-    color: #FFFAF7;
-}
-.github-icon {
-    width: 25px;
-    height: 25px;
-}
-.see-more-btn {
-    background-color: #F04546;
-    border-radius: 50px;
-    color: #FFFAF7;
-    font-weight: 700;
-    font-size: 16px;
-    border: none;
-    width: 180px;
-    height: 50px;
-    transition: 0.3s ease;
-}
-.see-more-btn:hover {
-    background-color: #165E96;
-    color: #fff;
+    color: var(--text-dark);
 }
 
-/* blog */
-.blog-section {
-    background-color: #FFB428;
-    padding: 50px 0;
-}
-.blog-card {
-    border: 3px solid #165E96;
+.github-btn {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 50px;
-    overflow: hidden;
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 20px;
+    box-shadow: 0 8px 20px rgba(22, 94, 150, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
 }
+
+.github-btn:hover {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(240, 69, 70, 0.28);
+}
+
+.github-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.see-more-btn {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+    border-radius: 50px;
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    width: 185px;
+    height: 50px;
+    box-shadow: 0 10px 24px rgba(240, 69, 70, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+.see-more-btn:hover {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(22, 94, 150, 0.32);
+}
+
+/* ==========================================================================
+   Blog Section (Warm Amber Gradient + Frosted Glass Cards)
+   ========================================================================== */
+.blog-section {
+    background:
+        radial-gradient(circle at 18% 20%, rgba(255, 250, 247, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(240, 69, 70, 0.24) 0%, transparent 45%),
+        linear-gradient(135deg, #ffa914 0%, var(--amber) 48%, var(--amber-light) 100%);
+    padding: 60px 0;
+}
+
+.blog-card {
+    background: rgba(255, 250, 247, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 36px;
+    overflow: hidden;
+    box-shadow:
+        0 16px 38px rgba(140, 88, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(22, 94, 150, 0.5);
+    box-shadow:
+        0 22px 46px rgba(140, 88, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.blog-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+}
+
 .blog-card .card-title {
     font-size: 16px;
     font-weight: 500;
     font-family: 'Poppins', sans-serif;
-}
-.blog-btn {
-    background-color: #165E96;
-    border-radius: 50px;
-    color: #FFFAF7;
-    font-weight: 700;
-    font-size: 16px;
-}
-.blog-btn:hover {
-    background-color: #F04546;
-    color: #FFFAF7;
+    color: var(--text-dark);
 }
 
-/* Gallery */
+.blog-btn {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 22px;
+    box-shadow: 0 8px 20px rgba(22, 94, 150, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+.blog-btn:hover {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(240, 69, 70, 0.28);
+}
+
+/* ==========================================================================
+   Gallery Section (Cream Gradient + Frosted Glass Frame)
+   ========================================================================== */
 .gallery-section {
-    background-color: #FFFAF7;
-    padding: 50px 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(22, 94, 150, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(255, 180, 40, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, #FFFAF7 0%, #fff6ef 100%);
+    padding: 60px 0;
 }
+
+#galleryCarousel {
+    padding: 12px;
+    background: rgba(255, 250, 247, 0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 40px;
+    box-shadow:
+        0 18px 44px rgba(22, 94, 150, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
 .carousel-inner {
-    border-radius: 50px;
+    border-radius: 30px;
+    overflow: hidden;
 }
+
 .carousel-inner img {
-    border-radius: 50px;
+    border-radius: 30px;
     object-fit: cover;
 }
 
-/* Contact */
-.contact-section {
-    background-color: #F04546;
-    padding: 35px 0 20px 0;
-    color: #FFFAF7;
+.carousel-control-prev,
+.carousel-control-next {
+    width: 48px;
+    height: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(20, 27, 36, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    opacity: 0.85;
+    transition: background 0.25s ease, opacity 0.25s ease;
 }
+
+.carousel-control-prev {
+    left: 24px;
+}
+
+.carousel-control-next {
+    right: 24px;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background: rgba(240, 69, 70, 0.75);
+    opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* ==========================================================================
+   Contact Section (Coral Red Gradient + Frosted Glass Pill & Icons)
+   ========================================================================== */
+.contact-section {
+    background:
+        radial-gradient(circle at 15% 25%, rgba(255, 180, 40, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(22, 94, 150, 0.24) 0%, transparent 48%),
+        linear-gradient(135deg, var(--red-dark) 0%, var(--red) 52%, var(--red-light) 100%);
+    padding: 45px 0 28px 0;
+    color: var(--cream);
+}
+
 .email-box {
     display: inline-flex;
     align-items: center;
-    padding: 10px 20px;
-    border: 2px solid #FFFAF7;
+    padding: 12px 26px;
+    background: rgba(255, 250, 247, 0.16);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(255, 250, 247, 0.5);
     border-radius: 50px;
+    box-shadow:
+        0 10px 26px rgba(100, 15, 16, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
     font-family: 'Poppins', sans-serif;
     font-size: 16px;
 }
-.social-icons img {
-    transition: transform 0.3s;
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
 }
-.social-icons img:hover {
-    transform: scale(1.8);
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 250, 247, 0.16);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 250, 247, 0.42);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
+
+.social-link:hover {
+    transform: translateY(-4px) scale(1.1);
+    background: rgba(255, 250, 247, 0.3);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
 footer {
     font-family: 'Poppins', sans-serif;
     font-size: 16px;
     margin-top: 20px;
+    opacity: 0.95;
 }
 
-/* Responsive Design */
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
 @media screen and (max-width: 1400px) {
-    /* Home / Jumbotron */
     .home-section {
         min-height: 100vh;
-        padding-top: 30px;
+        padding-top: 90px;
     }
 }
 
 @media screen and (max-width: 1200px) {
-    /* Home / Jumbotron */
     .home-section {
         min-height: 100vh;
-        padding-top: 30px;
+        padding-top: 90px;
     }
     .profile-img {
         width: 300px;
         height: auto;
     }
+}
 
+@media screen and (max-width: 991px) {
+    .navbar-collapse {
+        background: rgba(255, 250, 247, 0.88);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 24px;
+        padding: 14px 20px;
+        margin-top: 10px;
+        box-shadow: 0 12px 30px rgba(22, 94, 150, 0.12);
+    }
+    .nav-link {
+        margin-left: 0;
+        padding: 8px 0;
+    }
+    .home-text {
+        padding: 32px 24px;
+    }
 }
 
 @media screen and (max-width: 600px) {
@@ -269,44 +629,89 @@ footer {
         font-size: 16px;
     }
 
+    /* Section Title */
+    .section-title,
+    .about-title {
+        font-size: 32px;
+    }
+
     /* Home / Jumbotron */
     .home-section {
         min-height: 100vh;
-        padding-top: 30px;
+        padding-top: 85px;
+    }
+    .home-text {
+        padding: 26px 18px;
+        border-radius: 28px;
     }
     .intro-text {
-        font-size: 16px;
+        font-size: 15px;
     }
     .main-heading {
-        font-size: 35px;
+        font-size: 34px;
     }
     .sub-text {
         font-size: 14px;
     }
-    .custom-btn {
-        width: 150px;
-        height: 45px;
-        font-size: 16px;
+    .custom-btn,
+    .see-more-btn {
+        width: 160px;
+        height: 46px;
+        font-size: 15px;
     }
     .profile-img {
-        width: 300px;
+        width: 240px;
         height: auto;
     }
 
     /* About */
     .about-box {
-        width: 80%;
+        width: 82%;
         margin: auto;
+        border-radius: 30px;
+    }
+    .about-text-card {
+        border-radius: 24px;
     }
     .about-text {
         font-size: 14px;
-        padding: 10px;
+        padding: 6px;
+    }
+
+    /* Cards */
+    .project-card,
+    .blog-card {
+        border-radius: 28px;
+    }
+
+    /* Gallery */
+    #galleryCarousel {
+        padding: 8px;
+        border-radius: 28px;
+    }
+    .carousel-inner,
+    .carousel-inner img {
+        border-radius: 22px;
+    }
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 36px;
+        height: 36px;
+    }
+    .carousel-control-prev {
+        left: 14px;
+    }
+    .carousel-control-next {
+        right: 14px;
     }
 
     /* Contact */
     .email-box {
-    font-family: 'Poppins', sans-serif;
-    font-size: 10px;
+        font-size: 12px;
+        padding: 10px 16px;
     }
-    
+    .social-link {
+        width: 42px;
+        height: 42px;
+    }
 }
