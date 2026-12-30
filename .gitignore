@@ -1,0 +1,12 @@
+node_modules/
+app/dist/
+.vercel/
+
+# Local planning and reference material
+/brief/
+
+# Superseded static-site files kept locally for migration reference
+/index.html
+/project.html
+/script.js
+/style.css
