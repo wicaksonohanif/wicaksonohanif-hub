@@ -22,6 +22,92 @@ const channels = [
   }
 ];
 
+const professionalExperiences = [
+  {
+    period: "Jul 2026 — Present",
+    role: "Data Analyst",
+    organization: "PT Tunas Ridean Tbk. (Tunas Group)",
+    location: "Pasar Minggu, Jakarta, Indonesia",
+    highlights: [
+      "Analyzed transaction data and developed process automation.",
+      "Built RPA workflows to collect company transaction data automatically.",
+      "Designed an automatic tax reconciliation workflow using KNIME Analytics Platform."
+    ]
+  },
+  {
+    period: "Feb 2026 — Present",
+    role: "Associate Data Scientist Course Instructor",
+    organization: "Lembaga Pengembangan Komputerisasi, Universitas Gunadarma",
+    location: "Depok, West Java, Indonesia",
+    highlights: [
+      "Led intensive data science training for cohorts of 25 participants.",
+      "Taught data science, AI, Python, Flask, database design, and CRUD operations.",
+      "Designed BNSP-aligned modules and guided case studies and programming labs."
+    ]
+  },
+  {
+    period: "Sep 2024 — Present",
+    role: "HPC UG Development Team",
+    organization: "High Performance Computing (HPC), Universitas Gunadarma",
+    location: "Depok, West Java, Indonesia",
+    highlights: [
+      "Developed data science and HPC lab modules for university and external programs.",
+      "Presented NVIDIA DGX-1 and DGX A100 systems to institutional and international visitors; mentored workshops."
+    ]
+  },
+  {
+    period: "Sep 2024 — Present",
+    role: "Assistant, Mata Kuliah Praktikum Unggulan (DGX)",
+    organization: "High Performance Computing (HPC), Universitas Gunadarma",
+    location: "Depok, West Java, Indonesia",
+    highlights: [
+      "Guided students using NVIDIA DGX systems and helped troubleshoot programming tasks.",
+      "Contributed to AI research and prepared teams for AI and data science competitions."
+    ]
+  },
+  {
+    period: "Jan 2026 — May 2026",
+    role: "Data Mining Course Instructor",
+    organization: "karsakarsa",
+    location: "Indonesia",
+    highlights: [
+      "Taught online data mining classes with 10+ participants per batch.",
+      "Created a beginner-friendly curriculum and taught the CRISP-DM methodology.",
+      "Guided end-to-end machine learning projects using Python, Scikit-Learn, PyTorch, and Streamlit."
+    ]
+  },
+  {
+    period: "Sep 2025",
+    role: "Data Analyst",
+    organization: "Selawe Labs",
+    location: "Indonesia",
+    highlights: [
+      "Collected and analyzed social media comments about brands, campaigns, and trending topics.",
+      "Built analytics workflows with NLP-based sentiment analysis and presented findings to stakeholders."
+    ]
+  },
+  {
+    period: "Feb 2025 — Aug 2025",
+    role: "International Summer Course Assistant",
+    organization: "High Performance Computing (HPC), Universitas Gunadarma",
+    location: "Depok, West Java, Indonesia",
+    highlights: [
+      "Supported instructors during intensive lecture sessions.",
+      "Demonstrated end-to-end NLP projects and discussed research in English with international faculty."
+    ]
+  },
+  {
+    period: "Sep 2024 — Feb 2026",
+    role: "Associate Data Scientist Course Assistant",
+    organization: "Lembaga Pengembangan Komputerisasi, Universitas Gunadarma",
+    location: "Depok, West Java, Indonesia",
+    highlights: [
+      "Supported instructors in delivering industry-aligned data science courses.",
+      "Taught Python, web development, data collection, understanding, and preparation; helped debug learner projects."
+    ]
+  }
+];
+
 function ExternalLink({ href, children, className = "", ...props }) {
   return (
     <a
@@ -344,6 +430,32 @@ function App() {
               </div>
               <a className="text-link" href="#contact">More about my journey <span aria-hidden="true">↘</span></a>
             </Reveal>
+          </div>
+        </section>
+
+        <section className="experience-section section-pad" id="experience">
+          <div className="page-shell">
+            <Reveal className="section-heading experience-heading">
+              <div><p className="eyebrow">WHERE I'VE MADE AN IMPACT</p><h2>Professional <em>experience.</em></h2></div>
+            </Reveal>
+            <div className="experience-timeline" aria-label="Professional experience timeline">
+              <div className="experience-track">
+                {professionalExperiences.map((experience) => (
+                  <Reveal className="experience-item" key={`${experience.organization}-${experience.role}`}>
+                    <span className="experience-node" aria-hidden="true" />
+                    <article className="experience-card">
+                      <p className="experience-period">{experience.period}</p>
+                      <h3>{experience.role}</h3>
+                      <p className="experience-organization">{experience.organization}</p>
+                      <p className="experience-location">{experience.location}</p>
+                      <ul>
+                        {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                      </ul>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
