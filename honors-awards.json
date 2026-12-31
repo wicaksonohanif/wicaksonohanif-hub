@@ -1,0 +1,44 @@
+{
+  "honors": [
+    {
+      "title": "Second Runner Up",
+      "issuer": "HP STEAM Innovation Camp",
+      "date": "June 2022",
+      "image": "assets/gallery/1705284125728.jpg",
+      "description": "",
+      "url": ""
+    },
+    {
+      "title": "Winner, Best Financial Management Award",
+      "issuer": "JA Asia Pacific Company of the Year Competition",
+      "date": "November 2022",
+      "image": "assets/gallery/1705284534199.jpg",
+      "description": "",
+      "url": ""
+    },
+    {
+      "title": "1st Place, Data Mining Implementation Competition",
+      "issuer": "USB (Unlimited Software Building)",
+      "date": "November 2024",
+      "image": "assets/gallery/g_image_2.jpg",
+      "description": "",
+      "url": ""
+    },
+    {
+      "title": "1st Place, AI Innovation Competition",
+      "issuer": "Kompres (Kompetisi Kreativitas Pembuatan Software)",
+      "date": "October 2026",
+      "image": "assets/gallery/g_image_25.jpg",
+      "description": "",
+      "url": ""
+    },
+    {
+      "title": "3rd Place, Data Mining Implementation Competition",
+      "issuer": "USB (Unlimited Software Building)",
+      "date": "November 2026",
+      "image": "assets/gallery/g_image_26.jpg",
+      "description": "",
+      "url": ""
+    }
+  ]
+}

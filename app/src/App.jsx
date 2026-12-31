@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import projectsData from "../../project.json";
 import galleryData from "../../gallery.json";
+import honorsAwardsData from "../../honors-awards.json";
+import publicationsData from "../../publications.json";
 const socialLinks = [
   { name: "GitHub", href: "https://github.com/wicaksonohanif", icon: "/icons/github.svg" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/wicaksono-hanif-supriyanto-8959332a4", icon: "/icons/linkedin.svg" },
@@ -14,7 +16,7 @@ const channels = [
   {
     eyebrow: "COMMUNITY",
     title: "Nifnetwork",
-    description: "Project documentation, activities, and everyday moments.",
+    description: "Project documentation, activities, and moments.",
     label: "Visit Instagram",
     href: "https://www.instagram.com/niifnetwork_/",
     image: "/blogpost_thumbnail/niifnetwork_thumbnail.png",
@@ -347,6 +349,8 @@ function Contributions() {
 function App() {
   const projects = projectsData.projects;
   const gallery = galleryData.images;
+  const honors = honorsAwardsData.honors;
+  const publications = publicationsData.publications;
   const [menuOpen, setMenuOpen] = useState(false);
   const [visibleGallery, setVisibleGallery] = useState(8);
   const [visibleProjectList, setVisibleProjectList] = useState(3);
@@ -365,20 +369,107 @@ function App() {
     return () => observer.disconnect();
   }, [visibleGallery, visibleProjectList]);
 
+  useEffect(() => {
+    const scrollers = document.querySelectorAll(".experience-timeline, .honors-carousel, .contribution-scroll");
+    const cleanups = [];
+    const horizontalScrollSelector = ".experience-timeline, .honors-carousel, .contribution-scroll";
+
+    const onWheel = (event) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const target = event.target instanceof Element ? event.target : null;
+      const scroller = target?.closest(horizontalScrollSelector);
+      if (!scroller) return;
+
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      const canScroll = event.deltaY < 0 ? scroller.scrollLeft > 0 : scroller.scrollLeft < maxScroll;
+      if (!canScroll) return;
+
+      const deltaMultiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroller.clientWidth : 1;
+      event.preventDefault();
+      scroller.scrollLeft += event.deltaY * deltaMultiplier;
+    };
+
+    scrollers.forEach((scroller) => {
+      let pointerStartX = 0;
+      let scrollStartX = 0;
+      let isDragging = false;
+      let suppressClick = false;
+
+      const onPointerDown = (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("a, button")) return;
+        pointerStartX = event.clientX;
+        scrollStartX = scroller.scrollLeft;
+        isDragging = false;
+        scroller.setPointerCapture(event.pointerId);
+      };
+
+      const onPointerMove = (event) => {
+        if (!scroller.hasPointerCapture(event.pointerId)) return;
+        const distance = event.clientX - pointerStartX;
+        if (!isDragging && Math.abs(distance) < 5) return;
+        isDragging = true;
+        scroller.classList.add("is-dragging");
+        scroller.scrollLeft = scrollStartX - distance;
+      };
+
+      const onPointerUp = (event) => {
+        if (!scroller.hasPointerCapture(event.pointerId)) return;
+        scroller.releasePointerCapture(event.pointerId);
+        if (isDragging) suppressClick = true;
+        isDragging = false;
+        scroller.classList.remove("is-dragging");
+      };
+
+      const onClickCapture = (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      };
+
+      scroller.addEventListener("pointerdown", onPointerDown);
+      scroller.addEventListener("pointermove", onPointerMove);
+      scroller.addEventListener("pointerup", onPointerUp);
+      scroller.addEventListener("pointercancel", onPointerUp);
+      scroller.addEventListener("click", onClickCapture, true);
+      cleanups.push(() => {
+        scroller.removeEventListener("pointerdown", onPointerDown);
+        scroller.removeEventListener("pointermove", onPointerMove);
+        scroller.removeEventListener("pointerup", onPointerUp);
+        scroller.removeEventListener("pointercancel", onPointerUp);
+        scroller.removeEventListener("click", onClickCapture, true);
+        scroller.classList.remove("is-dragging");
+      });
+    });
+
+    document.addEventListener("wheel", onWheel, { capture: true, passive: false });
+    return () => {
+      document.removeEventListener("wheel", onWheel, true);
+      cleanups.forEach((cleanup) => cleanup());
+    };
+  }, []);
+
   return (
     <>
       <header className="site-header">
         <nav className="nav-shell" aria-label="Main navigation">
           <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
             <img src="/icons/logo_dark.png" alt="" />
-            <span>Wicaksono Hanif<span className="brand-dot">.</span></span>
+            <span>Wicaksono Hanif S<span className="brand-dot">.</span></span>
           </a>
           <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
             <span /><span />
           </button>
           <div className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
-            {["About", "Work", "Writing", "Gallery", "Contact"].map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>
+            {[
+              { label: "About", href: "#about" },
+              { label: "Experience", href: "#experience" },
+              { label: "Work", href: "#work" },
+              { label: "Writing", href: "#publications" },
+              { label: "Gallery", href: "#gallery" },
+              { label: "Contact", href: "#contact" }
+            ].map((item) => (
+              <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
             ))}
             <ExternalLink href="https://github.com/wicaksonohanif" className="nav-cta">GitHub <span aria-hidden="true">↗</span></ExternalLink>
           </div>
@@ -390,27 +481,19 @@ function App() {
           <div className="hero-glow glow-one" /><div className="hero-glow glow-two" />
           <div className="hero-inner page-shell">
             <div className="hero-copy">
-              <p className="hero-kicker"><span className="status-dot" /> DATA SCIENCE <span className="kicker-divider">/</span> AUTOMATION</p>
               <h1>Turning complex data into <em>clear impact.</em></h1>
-              <p className="hero-description">I'm Wicaksono Hanif, a data scientist and automation engineer building thoughtful machine learning solutions—from raw data to useful applications.</p>
+              <p className="hero-description">I'm Wicaksono Hanif Supriyanto, a data scientist and automation engineer building thoughtful machine learning solutions—from raw data to useful applications.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
                 <a className="button button-quiet" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
               </div>
-              <div className="hero-socials" aria-label="Social profiles">
-                {socialLinks.map((link) => <ExternalLink key={link.name} href={link.href} aria-label={link.name}><img src={link.icon} alt="" /></ExternalLink>)}
-              </div>
             </div>
             <div className="hero-visual">
               <div className="portrait-frame">
-                <img className="portrait" src="/profile_img/profile_pict.png" alt="Portrait of Wicaksono Hanif" />
-                <div className="portrait-stamp"><span>CURIOUS<br />BY DESIGN</span><span className="stamp-star">✳</span></div>
+                <img className="portrait" src="/profile_img/PP5.png" alt="Portrait of Wicaksono Hanif" />
               </div>
-              <div className="floating-note note-top"><span className="note-icon">✳</span><span>Research<br />meets practice</span></div>
-              <div className="floating-note note-bottom"><span className="note-metric">01</span><span>Build with<br />purpose</span></div>
               <span className="visual-orbit orbit-one" /><span className="visual-orbit orbit-two" />
             </div>
-            <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
           </div>
         </section>
 
@@ -418,17 +501,33 @@ function App() {
           <div className="page-shell about-layout">
             <Reveal className="about-image-wrap">
               <img src="/profile_img/about_pict.png" alt="Wicaksono working on a project" loading="lazy" />
-              <span className="image-caption">A little context behind the code.</span>
             </Reveal>
             <Reveal className="about-copy">
-              <p className="eyebrow">A LITTLE ABOUT ME</p>
-              <h2>Curiosity is where the best work <em>begins.</em></h2>
-              <p>I'm a final-year Informatics student focused on data science, machine learning, and automation. I enjoy building end-to-end pipelines across text, audio, and computer vision—and making the results useful beyond a notebook.</p>
-              <p>Alongside technical work, I've led technical teams and supported others as a laboratory assistant. I'm exploring opportunities in data analytics, data science, and AI/ML engineering.</p>
-              <div className="skill-list">
-                {["Data Science", "Machine Learning", "Data Analytics", "Automation", "Computer Vision", "Audio Processing"].map((skill) => <span key={skill}>{skill}</span>)}
+              <p className="eyebrow">ABOUT ME</p>
+              <h2>A little about me and <em>what I do.</em></h2>
+              <p>Final-year Informatics student specializing in Data Science, Machine Learning, and Automation. Proficient in building end-to-end pipelines for multimodal data, including large-scale text analysis, audio processing, and computer vision. Proven leader and educator as a Technical Lead and Laboratory Assistant. Seeking to pursue a role as a Data Analyst, Data Scientist, or AI/ML Engineer.</p>
+              <div className="about-education">
+                <p className="eyebrow">EDUCATION</p>
+                <div className="education-item">
+                  <span className="education-marker" aria-hidden="true" />
+                  <div>
+                    <h3>Universitas Gunadarma</h3>
+                    <span className="education-degree">Bachelor of Engineering (BE), Informatics</span>
+                    <span className="education-date">September 2023 — 2027</span>
+                  </div>
+                </div>
+                <div className="education-item">
+                  <span className="education-marker" aria-hidden="true" />
+                  <div>
+                    <h3>SMAN 34 Jakarta</h3>
+                    <span className="education-degree">Natural Sciences</span>
+                    <span className="education-date">July 2020 — May 2023</span>
+                  </div>
+                </div>
               </div>
-              <a className="text-link" href="#contact">More about my journey <span aria-hidden="true">↘</span></a>
+              <div className="skill-list">
+                {["Data Science", "Machine Learning", "Data Analytics", "Automation", "Artificial Intelligence"].map((skill) => <span key={skill}>{skill}</span>)}
+              </div>
             </Reveal>
           </div>
         </section>
@@ -459,10 +558,45 @@ function App() {
           </div>
         </section>
 
+        <section className="honors-section section-pad" id="awards">
+          <div className="page-shell">
+            <Reveal className="section-heading honors-heading">
+              <div><p className="eyebrow">HONORS &amp; AWARDS</p><h2>Recognition worth <em>celebrating.</em></h2></div>
+            </Reveal>
+            {honors.length > 0 ? (
+              <div className="honors-carousel" tabIndex={0} aria-label="Honors and awards; scroll horizontally to explore">
+                <div className="honors-track">
+                  {honors.slice().reverse().map((award) => (
+                    <Reveal className="honor-item" key={`${award.title}-${award.date}`}>
+                      <article className="honor-card">
+                        <div className="honor-image">
+                          {award.image
+                            ? <img src={`/${award.image.replace(/^assets\//, "")}`} alt={`${award.title} thumbnail`} loading="lazy" />
+                            : <span>HONOR &amp; AWARD</span>}
+                        </div>
+                        <div className="honor-copy">
+                          <p className="eyebrow">HONOR &amp; AWARD</p>
+                          <h3>{award.title}</h3>
+                          {award.issuer && <p className="honor-issuer">{award.issuer}</p>}
+                          {award.date && <p className="honor-date">{award.date}</p>}
+                          {award.description && <p className="honor-description">{award.description}</p>}
+                          {award.url && <ExternalLink href={award.url} className="text-link">View award <span aria-hidden="true">↗</span></ExternalLink>}
+                        </div>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <Reveal className="section-empty"><p>Awards and recognition will appear here.</p></Reveal>
+            )}
+          </div>
+        </section>
+
         <section className="work-section section-pad" id="work">
           <div className="page-shell">
             <Reveal className="section-heading">
-              <div><p className="eyebrow">SELECTED PROJECTS</p><h2>Work with a point <em>of view.</em></h2></div>
+              <div><p className="eyebrow">SELECTED PROJECTS</p><h2>Experiments built to work across <em>industries.</em></h2></div>
             </Reveal>
             <div className="featured-projects">
               {projects.slice(0, 3).map((project, index) => (
@@ -488,10 +622,40 @@ function App() {
           </div>
         </section>
 
+        <section className="publications-section section-pad" id="publications">
+          <div className="page-shell">
+            <Reveal className="section-heading publications-heading">
+              <div><p className="eyebrow">RESEARCH &amp; WRITING</p><h2>Selected <em>publications.</em></h2></div>
+            </Reveal>
+            {publications.length > 0 ? (
+              <Reveal className="publication-list-wrap">
+                <ul className="project-list publication-list">
+                  {publications.slice().reverse().map((publication, index) => (
+                    <li key={publication.title}>
+                      <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
+                      <div className="publication-list-copy">
+                        {publication.url
+                          ? <ExternalLink href={publication.url}>{publication.title}</ExternalLink>
+                          : <span className="publication-title">{publication.title}</span>}
+                        {(publication.publisher || publication.date) && (
+                          <span className="publication-meta">{[publication.publisher, publication.date].filter(Boolean).join(" · ")}</span>
+                        )}
+                      </div>
+                      {publication.url && <ExternalLink href={publication.url} className="list-arrow" aria-label={`Read ${publication.title}`}><span aria-hidden="true">↗</span></ExternalLink>}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ) : (
+              <Reveal className="section-empty"><p>Publication details will appear here.</p></Reveal>
+            )}
+          </div>
+        </section>
+
         <section className="writing-section section-pad" id="writing">
           <div className="page-shell">
             <Reveal className="section-heading writing-heading">
-              <div><p className="eyebrow">BEYOND THE PORTFOLIO</p><h2>Ideas &amp; <em>Thoughts.</em></h2></div>
+              <div><p className="eyebrow">BEYOND THE PORTFOLIO</p><h2>Ideas &amp; <em>thoughts.</em></h2></div>
             </Reveal>
             <Reveal><MediumStories /></Reveal>
             <div className="channel-grid">
